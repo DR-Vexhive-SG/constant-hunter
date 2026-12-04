@@ -25,6 +25,8 @@ constant_hunter_demo
 venv/
 env/
 .venv/
+__pycache__/
+*.py[cod]
 
 # Archivos temporales
 tmp/
