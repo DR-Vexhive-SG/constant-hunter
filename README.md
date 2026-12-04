@@ -99,6 +99,14 @@ nvcc -O2 -arch=sm_75 -o constant_hunter_demo src/cuda/constant_hunter_demo.cu
 `sm_75` corresponde a Turing (GTX 16xx, RTX 20xx); usa `ARCH=` o `-arch=` con la tuya (`sm_86` Ampere,
 `sm_89` Ada, `sm_90` Hopper).
 
+La CI (`.github/workflows/demo.yml`) compila la demo para `sm_75` en un runner **sin GPU** —la arquitectura se
+elige al compilar, no al ejecutar— y falla si este README y [docs/DEMO_OUTPUT.md](docs/DEMO_OUTPUT.md) dejan de
+citar la misma cifra de throughput. La comprobación se puede correr en local:
+
+```sh
+python3 src/scripts/verify_throughput.py
+```
+
 ### GUI (PyQt6, motor simulado)
 
 ```sh

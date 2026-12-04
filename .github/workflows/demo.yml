@@ -1,0 +1,42 @@
+# Compila la demo de Constant Hunter sin GPU y comprueba que la documentación no
+# se contradice. nvcc compila para sm_75 sin tarjeta presente: la arquitectura se
+# elige en tiempo de compilación, así que el runner solo necesita el toolkit.
+name: demo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-demo:
+    name: Compile demo (sm_75, no GPU)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Provide nvcc
+        run: |
+          set -euo pipefail
+          if command -v nvcc >/dev/null 2>&1; then
+            nvcc --version
+          elif [ -x /usr/local/cuda/bin/nvcc ]; then
+            echo "/usr/local/cuda/bin" >> "$GITHUB_PATH"
+          else
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends nvidia-cuda-toolkit
+            command -v nvcc
+          fi
+
+      - name: Verify README and docs/DEMO_OUTPUT.md cite the same throughput
+        run: python3 src/scripts/verify_throughput.py
+
+      - name: Compile the demo for sm_75
+        run: make -C src/scripts ARCH=sm_75
+
+      - name: Confirm the demo binary exists
+        run: test -x src/scripts/constant_hunter_demo
