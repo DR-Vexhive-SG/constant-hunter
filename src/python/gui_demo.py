@@ -130,7 +130,7 @@ class DemoWindow(QMainWindow):
         # ========== DESCRIPTION ==========
         desc = QLabel(
             "This demo shows the GUI framework for a CUDA-accelerated pattern search engine.\n"
-            "Real implementation features 320-480 GB/s throughput and advanced GPU optimizations."
+            "Real implementation features 24-29 GB/s on a GTX 1650 (measured) and advanced GPU optimizations."
         )
         desc.setWordWrap(True)
         desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -241,7 +241,7 @@ class DemoWindow(QMainWindow):
         
         features_list = """
         REAL IMPLEMENTATION FEATURES:
-        • 320-480 GB/s search throughput
+        • 24-29 GB/s search throughput on a GTX 1650 (measured)
         • Advanced CUDA kernel optimizations:
           - Memory coalescing patterns
           - Warp shuffle operations
@@ -351,7 +351,7 @@ class DemoWindow(QMainWindow):
             f"Total matches found: {total_matches}\n\n"
             "This demo shows the GUI framework only.\n"
             "Full CUDA implementation provides:\n"
-            "• 320-480 GB/s throughput\n"
+            "• 24-29 GB/s on a GTX 1650 (measured)\n"
             "• Real GPU acceleration\n"
             "• Advanced memory optimizations\n\n"
             "Contact for full implementation under NDA."

@@ -51,6 +51,9 @@ Log real de la versión completa, NVIDIA GTX 1650, archivo de π de **1.000.000.
 Coincidencias en esa muestra: `c` (1), `k` (101) y `G` (952); las demás constantes no aparecen. La salida
 completa está en [Full_version.md](Full_version.md).
 
+Todas las cifras de rendimiento de este repositorio son las de esa máquina: si algún día aparece un número de
+otra clase de GPU, irá etiquetado con su hardware, nunca como si fuera la misma medición.
+
 La demo no mide rendimiento, pero sí recorre el camino completo: `make -C src/scripts example` encuentra la
 secuencia `14159265` en `datasets/samples/pi_sample.txt`, en la posición 1 y en **0.21 ms**. La salida real de
 las dos ejecuciones está en [docs/DEMO_OUTPUT.md](docs/DEMO_OUTPUT.md).

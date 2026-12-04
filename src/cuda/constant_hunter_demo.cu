@@ -263,7 +263,7 @@ int main(int argc, char** argv) {
     printf("     - Warp shuffle operations\n");
     printf("     - Shared memory optimizations\n");
     printf("     - Texture memory para patrones\n");
-    printf("   • Throughput: 320-480 GB/s\n");
+    printf("   • Throughput: 24-29 GB/s en una GTX 1650 (medido)\n");
     printf("   • Manejo de archivos de 100+ GB\n");
     printf("   • Análisis de distribución espacial\n");
     printf("   • Búsqueda paralela multi-patrón\n\n");

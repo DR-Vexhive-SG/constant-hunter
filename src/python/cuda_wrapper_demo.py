@@ -52,7 +52,7 @@ class CUDASearchEngine:
     CUDA-accelerated pattern matching with Python.
     
     REAL IMPLEMENTATION FEATURES (not included):
-    • 320-480 GB/s throughput on NVIDIA GPUs
+    • 24-29 GB/s throughput on a GTX 1650 (measured)
     • Advanced memory coalescing optimizations
     • Multi-GPU scaling support
     • Real-time streaming processing
@@ -71,7 +71,7 @@ class CUDASearchEngine:
         print("CUDA SEARCH ENGINE - DEMO VERSION")
         print("=" * 60)
         print("Purpose: Showcase API design for GPU integration")
-        print("Real implementation: 320-480 GB/s CUDA kernels")
+        print("Real implementation: 24-29 GB/s CUDA kernels (GTX 1650, measured)")
         print("Full version available under NDA/license")
         print("=" * 60)
         
@@ -96,7 +96,7 @@ class CUDASearchEngine:
         # DEMO WARNING
         if output_callback:
             output_callback("⚠️ DEMO MODE - Simulated search running")
-            output_callback("Real CUDA implementation provides 320-480 GB/s")
+            output_callback("Real CUDA implementation provides 24-29 GB/s on a GTX 1650")
             output_callback("Contact for full version under NDA")
         
         self.is_running = True
@@ -182,7 +182,7 @@ class CUDASearchEngine:
         """Return demo performance metrics for display"""
         return {
             "demo_throughput": "1.5-3.5 GB/s",
-            "real_throughput": "320-480 GB/s (full version)",
+            "real_throughput": "24-29 GB/s (GTX 1650, measured)",
             "supported_constants": len(DEMO_CONSTANTS_INFO),
             "real_constants": "15+ (full version)",
             "max_file_size": "10MB (demo)",

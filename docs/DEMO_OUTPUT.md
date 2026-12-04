@@ -45,6 +45,24 @@ Ejecutando búsqueda demo...
    Coincidencias: 0 | Tiempo: 0.01 ms
 ```
 
+## Bloque de características
+
+La demo cierra con el mismo número que la tabla de resultados del README (24-29 GB/s, GTX 1650), no con la cifra
+de otra clase de GPU:
+
+```
+CARACTERÍSTICAS DE LA VERSIÓN COMPLETA:
+   • Kernels CUDA optimizados con:
+     - Memory coalescing avanzado
+     - Warp shuffle operations
+     - Shared memory optimizations
+     - Texture memory para patrones
+   • Throughput: 24-29 GB/s en una GTX 1650 (medido)
+   • Manejo de archivos de 100+ GB
+   • Análisis de distribución espacial
+   • Búsqueda paralela multi-patrón
+```
+
 ## Archivo propio
 
 El binario acepta un archivo de dígitos como primer argumento y una secuencia como segundo; cualquier cosa
