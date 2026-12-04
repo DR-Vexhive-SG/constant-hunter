@@ -181,7 +181,7 @@ class CUDASearchEngine:
     def get_demo_performance_metrics(self) -> Dict[str, Any]:
         """Return demo performance metrics for display"""
         return {
-            "demo_throughput": "1.5-3.5 GB/s",
+            "demo_throughput": "1.5-3.5 GB/s (simulado, no medido)",
             "real_throughput": "24-29 GB/s (GTX 1650, measured)",
             "supported_constants": len(DEMO_CONSTANTS_INFO),
             "real_constants": "15+ (full version)",

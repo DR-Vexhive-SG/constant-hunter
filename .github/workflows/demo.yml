@@ -32,7 +32,7 @@ jobs:
             command -v nvcc
           fi
 
-      - name: Verify README and docs/DEMO_OUTPUT.md cite the same throughput
+      - name: Verify the documented throughput everywhere
         run: python3 src/scripts/verify_throughput.py
 
       - name: Compile the demo for sm_75
