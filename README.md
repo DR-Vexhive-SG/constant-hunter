@@ -32,7 +32,7 @@ varias decenas de patrones y devolver todas las posiciones de coincidencia.
 | Constantes | `c`, `h`, `G` en el binario; 12 en `src/python/constants_info.py` | 50+ |
 | GUI | PyQt6 con motor simulado (`src/python/gui_demo.py`) | motor CUDA real |
 | Escala | un archivo que cabe en memoria | `>2.5 GB` por chunks, multi-GPU |
-| Compilación | `nvcc` sobre un `.cu` | `CMake` sobre `full_pi_search_enhanced.cu` |
+| Compilación | `make`/`nvcc` sobre un `.cu` | `CMake` sobre `full_pi_search_enhanced.cu` |
 
 Lo que sí se puede estudiar aquí: la partición host/device, el reparto de resultados con `atomicAdd`, el
 wrapper de Python y la GUI multi-hilo.
@@ -51,8 +51,9 @@ Log real de la versión completa, NVIDIA GTX 1650, archivo de π de **1.000.000.
 Coincidencias en esa muestra: `c` (1), `k` (101) y `G` (952); las demás constantes no aparecen. La salida
 completa está en [Full_version.md](Full_version.md).
 
-La demo de este repositorio, compilada con `nvcc -O2 -arch=sm_75` y ejecutada sobre los datos de ejemplo
-(52 B), tarda **0.01 ms** y no encuentra coincidencias: demuestra la arquitectura, no el rendimiento.
+La demo no mide rendimiento, pero sí recorre el camino completo: `make -C src/scripts example` encuentra la
+secuencia `14159265` en `datasets/samples/pi_sample.txt`, en la posición 1 y en **0.21 ms**. La salida real de
+las dos ejecuciones está en [docs/DEMO_OUTPUT.md](docs/DEMO_OUTPUT.md).
 
 ## Cómo funciona
 
@@ -78,13 +79,22 @@ Probado en Fedora 44, CUDA 13.1 y NVIDIA GTX 1650 (`sm_75`).
 
 ```sh
 # requiere nvcc (CUDA Toolkit) y una GPU NVIDIA
-nvcc -O2 -arch=sm_75 -o constant_hunter_demo src/cuda/constant_hunter_demo.cu
-./constant_hunter_demo
+make -C src/scripts             # compila src/cuda/constant_hunter_demo.cu
+make -C src/scripts run         # 3 constantes sobre los dígitos internos de pi
+make -C src/scripts example     # una coincidencia real en datasets/samples/pi_sample.txt
+make -C src/scripts ARCH=sm_86   # otra arquitectura de GPU (Ampere)
 ```
 
-`-arch=sm_75` corresponde a Turing (GTX 16xx, RTX 20xx). Para otra GPU usa su arquitectura (`sm_86`
-Ampere, `sm_89` Ada, `sm_90` Hopper). El `Makefile` de `src/scripts/` espera el `.cu` en su propio
-directorio y no compila desde ahí; el comando de arriba es el que funciona.
+Sin `make`:
+
+```sh
+nvcc -O2 -arch=sm_75 -o constant_hunter_demo src/cuda/constant_hunter_demo.cu
+./constant_hunter_demo                                         # dígitos internos, 3 constantes
+./constant_hunter_demo datasets/samples/pi_sample.txt 14159265  # archivo y secuencia propios
+```
+
+`sm_75` corresponde a Turing (GTX 16xx, RTX 20xx); usa `ARCH=` o `-arch=` con la tuya (`sm_86` Ampere,
+`sm_89` Ada, `sm_90` Hopper).
 
 ### GUI (PyQt6, motor simulado)
 
@@ -126,7 +136,8 @@ La GUI también admite secuencias propias (búsqueda personalizada).
 
 `datasets/samples/` trae tres archivos de 52 B (`pi_sample.txt`, `e_sample.txt`, `sqrt2_sample.txt`) para
 que la demo corra sin descargas. Los datasets grandes no están en el repositorio (`datasets/*.txt` está en
-`.gitignore`): genera los tuyos con `y-cruncher` o `mpmath` y pásalos al binario.
+`.gitignore`): genera los tuyos con `y-cruncher` o `mpmath` y pásalos como primer argumento
+(`./constant_hunter_demo archivo.txt [secuencia]`); al leer se descarta todo lo que no sea `0-9`.
 
 ## Licencia
 

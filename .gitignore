@@ -12,6 +12,7 @@ results/
 *.so
 *.cubin
 full_pi_search_enhanced
+constant_hunter_demo
 
 # Archivos de sistema y editor
 .vscode/
