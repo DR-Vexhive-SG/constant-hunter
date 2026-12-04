@@ -28,7 +28,7 @@ varias decenas de patrones y devolver todas las posiciones de coincidencia.
 | | Demo (este repositorio) | Versión completa (bajo NDA) |
 |---|---|---|
 | Kernels CUDA | `src/cuda/search_kernel.cu` y `constant_hunter_demo.cu`: comparación dígito a dígito, sin optimizar | coalescing, warp shuffle, shared/texture memory, multi-stream |
-| Rendimiento | no representativo: la muestra de entrada son 52 B | 24-29 GB/s en GTX 1650: 1 GB en 0.88 s |
+| Rendimiento | no representativo: la muestra de entrada son 52 B | <!-- throughput -->24-29 GB/s<!-- /throughput --> en GTX 1650: 1 GB en 0.88 s |
 | Constantes | `c`, `h`, `G` en el binario; 12 en `src/python/constants_info.py` | 50+ |
 | GUI | PyQt6 con motor simulado (`src/python/gui_demo.py`) | motor CUDA real |
 | Escala | un archivo que cabe en memoria | `>2.5 GB` por chunks, multi-GPU |
@@ -45,7 +45,7 @@ Log real de la versión completa, NVIDIA GTX 1650, archivo de π de **1.000.000.
 |---|---|---|
 | Cargar el archivo en RAM | 0.43 s | 2.236 MB/s |
 | Copiar a GPU (H2D) | 0.08 s | 11.60 GB/s |
-| Buscar 9 constantes (32-38 ms cada una) | 0.31 s | 24.3-29.2 GB/s · 188-236 GFLOPS |
+| Buscar 9 constantes (32-38 ms cada una) | 0.31 s | <!-- throughput -->24-29 GB/s<!-- /throughput --> · 188-236 GFLOPS |
 | **Total** | **0.879 s** | |
 
 Coincidencias en esa muestra: `c` (1), `k` (101) y `G` (952); las demás constantes no aparecen. La salida
@@ -100,13 +100,17 @@ nvcc -O2 -arch=sm_75 -o constant_hunter_demo src/cuda/constant_hunter_demo.cu
 `sm_89` Ada, `sm_90` Hopper).
 
 La CI (`.github/workflows/demo.yml`) compila la demo para `sm_75` en un runner **sin GPU** —la arquitectura se
-elige al compilar, no al ejecutar— y falla si la cifra se separa en alguno de estos sitios: este README,
-[docs/DEMO_OUTPUT.md](docs/DEMO_OUTPUT.md), el banner de `src/cuda/constant_hunter_demo.cu` y los textos de
-`src/python/cuda_wrapper_demo.py` y `src/python/gui_demo.py`. Un valor simulado solo se acepta si la misma línea
-dice que lo es. La comprobación se puede correr en local:
+elige al compilar, no al ejecutar— y falla si la cifra deja de coincidir con su origen, `src/scripts/throughput.json`:
+la región marcada de este README se genera desde ahí, y la transcripción de
+[docs/DEMO_OUTPUT.md](docs/DEMO_OUTPUT.md) y los textos de `src/cuda/constant_hunter_demo.cu`,
+`src/python/cuda_wrapper_demo.py` y `src/python/gui_demo.py` se comprueban contra el mismo valor (un valor
+simulado solo se acepta si la misma línea dice que lo es). Para cambiar la cifra: edita el origen, corre
+`python3 src/scripts/verify_throughput.py --write` para regenerar el README, y vuelve a capturar la
+salida real de la demo, que es evidencia y no se puede generar:
 
 ```sh
-python3 src/scripts/verify_throughput.py
+python3 src/scripts/verify_throughput.py           # comprueba
+python3 src/scripts/verify_throughput.py --write   # regenera el README desde el origen
 ```
 
 ### GUI (PyQt6, motor simulado)
