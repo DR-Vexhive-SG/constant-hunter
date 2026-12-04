@@ -1,5 +1,10 @@
 # Constant Hunter
 
+![License](https://img.shields.io/badge/license-portfolio%20only-red)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![CUDA](https://img.shields.io/badge/CUDA-13.1-76B900)
+[![Demo CI](https://github.com/DR-Vexhive-SG/constant-hunter/actions/workflows/demo.yml/badge.svg)](https://github.com/DR-Vexhive-SG/constant-hunter/actions/workflows/demo.yml)
+
 Motor de búsqueda en GPU (CUDA) para localizar las cifras de constantes físicas dentro de datasets masivos
 de dígitos: π, e, √2, o cualquier secuencia que generes.
 
@@ -9,7 +14,7 @@ de dígitos: π, e, √2, o cualquier secuencia que generes.
 > streaming de archivos de 100+ GB— **no** está aquí: se revisa bajo NDA o con licencia comercial. Ver
 > [LICENSE](LICENSE) y [Full_version.md](Full_version.md).
 
-## El problema
+## ¿Por qué Constant Hunter?
 
 Una constante física se puede escribir como una secuencia de dígitos: `c = 299792458`. Buscar esa secuencia
 en los primeros 10^9 dígitos de π es una búsqueda de patrón exacto sobre ~1 GB de texto, repetida para cada
